@@ -1,0 +1,14 @@
+loaded_h_0(function(_){var window=this;
+_.v("vfuNJf");
+_.csb=class extends _.Ao{oa(){}Ca(){}};_.kg(_.cZa,_.csb);
+_.x();
+_.v("iFQyKf");
+_.qrb=new _.eg(_.dZa);
+_.x();
+_.v("hc6Ubd");
+_.Kf(_.Bxa);_.isb=function(a){return a.Ba.Tja(a.oa).then(b=>b.Ba)};_.jsb=function(a,b){var c={ADa:-1};return a.Ba.Tja(a.oa).then(d=>{d.update(0,b);return a.Da.Ca(a.oa,c)})};
+_.ps=class extends _.Bi{static Ta(){return{service:{component:_.ns,scheduler:_.qrb}}}constructor(a){super();this.oa=_.dsb();this.Ba=a.service.component;this.Da=a.service.scheduler;this.Ca=[];this.Aa=[];this.Ea=null;this.getData("p").string(null)}Fc(a){return this.Da instanceof _.csb||!this.oa.hasAttribute("autoupdate")?super.Fc(a):{handler:(b,c,d)=>{this.Ca.push(b);c==="UjQMac"&&d&&typeof d.oRa==="function"?this.Aa.push(d.oRa):c==="nDa8ic"?this.Aa.push(null):this.Aa.push(e=>{_.ub(e,b);return e});
+this.Ca.length===1&&_.Be(()=>{this.Da.oa(this.oa,this.Ca,this.Aa).then(()=>{this.Ca=[];this.Aa=[]})})}}}trigger(a,b){_.ah(_.Qg(this.oa),a,b,!0,{_retarget:this.oa})}getParams(a){var b=this.getData("p").string(null);return b?_.crb(b,c=>_.Wb(a,c)):this.Tja()?this.Tja().getParams():new a}gdc(){return this.Ba.Tja(this.oa).then(a=>_.Crb(a)).then(a=>({template:a.Dg(),args:a.Oda()}))}Tja(){return this.Ea}};_.os(_.mr,_.ps);
+_.x();
+});
+// Google Inc.

@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Must — Tacos · Burgers · Kebabs · Pizzas · Rives (38)</title>
+<meta name="description" content="Le Must à Rives (38) — Tacos, burgers, sandwichs, pizzas maison. Menu étudiant, enfant, assiettes, salades. Commandez sur WhatsApp. Ouvert midi et soir du lundi au dimanche.">
+<link rel="icon" type="image/png" href="logo/logo detoure.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --noir:     #0F0F0F;
+  --noir-2:   #1A1A1A;
+  --or:       #F5B800;
+  --or-dk:    #C89000;
+  --or-lt:    #FFF9E0;
+  --or-glow:  rgba(245,184,0,0.3);
+  --blanc:    #FFFFFF;
+  --creme:    #FAFAFA;
+  --gris:     #F3F3F3;
+  --gris-bord:#E2E2E2;
+  --texte:    #111111;
+  --texte-2:  #666666;
+  --wa:       #25D366;
+  --s1: 0 1px 3px rgba(0,0,0,0.08);
+  --s2: 0 2px 10px rgba(0,0,0,0.10);
+  --s3: 0 6px 24px rgba(0,0,0,0.14);
+  --s-or: 0 4px 20px rgba(245,184,0,0.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:var(--texte);background:var(--creme)}
+img{display:block;max-width:100%}
+a{text-decoration:none}
+
+/* ── STICKY BAR ── */
+.sticky-bar{
+  position:fixed;top:0;left:0;right:0;z-index:80;
+  background:rgba(10,10,10,0.97);backdrop-filter:blur(8px);
+  padding:.5rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transform:translateY(-100%);transition:transform .28s ease;
+  box-shadow:0 2px 20px rgba(0,0,0,.5);
+}
+.sticky-bar.visible{transform:translateY(0)}
+.sticky-bar__left{display:flex;align-items:center;gap:.6rem}
+.sticky-bar__logo{width:36px;height:36px;object-fit:contain;border-radius:50%}
+.sticky-bar__name{color:#fff;font-weight:900;font-size:.95rem}
+.sticky-bar__actions{display:flex;gap:.5rem}
+
+/* ── STICKY NAV PILLS ── */
+.sticky-nav{
+  position:fixed;top:52px;left:0;right:0;z-index:79;
+  background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);
+  padding:.38rem 1.25rem;border-bottom:1px solid rgba(245,184,0,.18);
+  display:flex;gap:.42rem;overflow-x:auto;scrollbar-width:none;
+  transform:translateY(calc(-100% - 52px));transition:transform .28s ease;
+}
+.sticky-nav::-webkit-scrollbar{display:none}
+.sticky-nav.visible{transform:translateY(0)}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.62rem 1.2rem;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;
+  border:none;cursor:pointer;white-space:nowrap;
+  transition:background .15s,transform .1s,box-shadow .15s;
+}
+.btn:active{transform:scale(.96)}
+.btn-or{background:var(--or);color:var(--noir);box-shadow:var(--s-or)}
+.btn-or:hover{background:var(--or-dk)}
+.btn-outline-or{background:transparent;color:var(--or);border:1.5px solid rgba(245,184,0,.7)}
+.btn-outline-or:hover{background:rgba(245,184,0,.12)}
+.btn-noir{background:var(--noir-2);color:#fff}
+.btn-noir:hover{background:var(--noir)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 4px 14px rgba(37,211,102,.35)}
+.btn-wa:hover{background:#1ebe5d}
+.btn-sm{padding:.4rem .9rem;font-size:.78rem}
+
+/* ── MENU PILLS ── */
+.menu-pill{
+  white-space:nowrap;padding:.35rem .85rem;border-radius:50px;
+  border:1.5px solid rgba(245,184,0,.4);
+  background:rgba(245,184,0,.1);color:rgba(255,255,255,.85);
+  font-size:.76rem;font-weight:800;cursor:pointer;text-decoration:none;
+  transition:background .12s,color .12s,border-color .12s;
+}
+.menu-pill:hover,.menu-pill.active{background:var(--or);color:var(--noir);border-color:var(--or)}
+
+/* ── HOURS POPUP ── */
+.hp-popup{
+  position:fixed;top:16px;left:16px;z-index:200;
+  background:rgba(12,12,12,.97);backdrop-filter:blur(12px);
+  border-radius:16px;padding:1rem 1.1rem .85rem;width:230px;
+  border:1.5px solid rgba(245,184,0,.25);
+  box-shadow:0 8px 32px rgba(0,0,0,.55);
+  transform:scale(.85) translateY(-8px);opacity:0;pointer-events:none;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .25s;
+}
+.hp-popup.show{transform:scale(1) translateY(0);opacity:1;pointer-events:auto}
+.hp-popup__close{
+  position:absolute;top:8px;right:10px;
+  background:none;border:none;cursor:pointer;
+  font-size:.85rem;color:rgba(255,255,255,.4);line-height:1;
+}
+.hp-badge{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+  padding:.2rem .65rem;border-radius:50px;margin-bottom:.55rem;
+}
+.hp-badge.ouvert{background:rgba(37,211,102,.2);color:#25D366;border:1px solid rgba(37,211,102,.35)}
+.hp-badge.ferme{background:rgba(220,50,30,.2);color:#E83820;border:1px solid rgba(220,50,30,.35)}
+.hp-jour{color:rgba(255,255,255,.5);font-size:.72rem;font-weight:700;margin-bottom:.2rem}
+.hp-horaire{color:#fff;font-size:.88rem;font-weight:800;margin-bottom:.7rem}
+.hp-bar-wrap{height:3px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.hp-bar{height:100%;border-radius:4px;background:rgba(245,184,0,.7);animation:hpCountdown 30s linear forwards}
+@keyframes hpCountdown{from{width:100%}to{width:0%}}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100svh;overflow:hidden;
+  display:flex;flex-direction:column;background:#0A0A0A;
+}
+.hero-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 25%;z-index:0;
+}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,
+    rgba(10,10,10,.6) 0%,rgba(10,10,10,.15) 30%,
+    rgba(10,10,10,.15) 55%,rgba(10,10,10,.82) 100%);
+}
+.hero-content{
+  position:relative;z-index:5;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;
+  min-height:100svh;padding:2rem 1.5rem 2.5rem;
+}
+.hero-logo{
+  width:150px;height:auto;
+  filter:drop-shadow(0 4px 24px rgba(0,0,0,.6));
+  animation:fadeDown .8s ease both;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.hero-bottom{text-align:center;animation:fadeUp .8s .2s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero-tagline{
+  color:var(--or);font-size:clamp(.95rem,3.2vw,1.25rem);
+  font-weight:700;font-style:italic;letter-spacing:.04em;
+  text-shadow:0 2px 12px rgba(0,0,0,.6);margin-bottom:.5rem;
+}
+.hero-sous{
+  color:rgba(255,255,255,.82);font-size:clamp(.75rem,2vw,.9rem);
+  font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:1rem;
+}
+.hero-tags{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.2rem}
+.hero-tag{
+  background:rgba(245,184,0,.15);border:1px solid rgba(245,184,0,.4);
+  color:var(--or);padding:.25rem .7rem;border-radius:50px;
+  font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+}
+.hero-btns{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.4rem}
+.hero-nav{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+
+/* ── CAROUSEL ── */
+.livre-section{position:relative;background:var(--noir)}
+.livre-wrap{
+  position:relative;width:100%;height:clamp(300px,70vh,640px);overflow:hidden;perspective:1200px;
+}
+.livre-slide{position:absolute;inset:0;opacity:0;transform:rotateY(90deg);z-index:1;transition:none;background:#0F0F0F}
+.livre-slide img{width:100%;height:100%;object-fit:contain;object-position:center}
+.livre-slide.livre-active{
+  opacity:1;transform:rotateY(0deg);z-index:10;
+  transition:transform .65s cubic-bezier(.4,0,.2,1),opacity .38s ease;
+}
+.livre-slide.livre-enter{opacity:0;transform:rotateY(90deg);z-index:10;transition:none}
+.livre-slide.livre-exit{
+  opacity:0;transform:rotateY(-90deg);z-index:5;
+  transition:transform .65s cubic-bezier(.4,0,.2,1),opacity .32s ease;
+}
+.livre-overlay{
+  position:absolute;inset:0;z-index:15;
+  background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 45%);
+}
+.livre-caption{
+  position:absolute;bottom:0;left:0;right:0;z-index:20;
+  padding:1.5rem 1.5rem 1.2rem;
+}
+.livre-caption__t{
+  color:#fff;font-weight:900;font-size:1.1rem;
+  opacity:0;transition:opacity .4s .35s;
+}
+.livre-caption__s{
+  color:rgba(255,255,255,.62);font-size:.8rem;font-weight:700;
+  opacity:0;transition:opacity .4s .42s;
+}
+.livre-slide.livre-active .livre-caption__t,
+.livre-slide.livre-active .livre-caption__s{opacity:1}
+.livre-controls{
+  position:absolute;bottom:1rem;right:1.2rem;z-index:25;display:flex;gap:.5rem;
+}
+.livre-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  color:#fff;font-size:1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s;
+}
+.livre-btn:hover{background:rgba(245,184,0,.4);border-color:var(--or)}
+.livre-dots{
+  position:absolute;bottom:1.1rem;left:50%;transform:translateX(-50%);z-index:25;
+  display:flex;gap:.4rem;
+}
+.livre-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .2s}
+.livre-dot.active{background:var(--or);width:20px;border-radius:3px}
+
+/* ── SECTIONS ── */
+.section{padding:3rem 1.5rem}
+.section--dark{background:var(--noir-2)}
+.section--or{background:var(--or-lt)}
+.sh{text-align:center;margin-bottom:2rem}
+.sh__pill{
+  display:inline-block;background:var(--or);color:var(--noir);
+  font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+  padding:.2rem .75rem;border-radius:50px;margin-bottom:.6rem;
+}
+.sh h2{font-size:clamp(1.4rem,4vw,2rem);font-weight:900;color:var(--texte);line-height:1.2}
+.section--dark .sh h2{color:#fff}
+.sh__sub{font-size:.85rem;color:var(--texte-2);font-weight:700;margin-top:.3rem}
+.section--dark .sh__sub{color:rgba(255,255,255,.45)}
+
+/* ── SCHEDULE ── */
+.schedule-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}
+@media(max-width:600px){.schedule-grid{grid-template-columns:repeat(4,1fr)}}
+.prog-day{
+  border-radius:12px;padding:.65rem .3rem;text-align:center;
+  border:1.5px solid var(--gris-bord);background:#fff;
+}
+.prog-day__nom{font-size:.62rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--texte-2)}
+.prog-day__h{font-size:.56rem;font-weight:700;color:var(--texte);margin-top:.25rem;line-height:1.5}
+.prog-day--today{
+  background:linear-gradient(135deg,var(--or) 0%,var(--or-dk) 100%);
+  border-color:var(--or);transform:translateY(-3px);
+  box-shadow:0 6px 18px rgba(245,184,0,.35);
+}
+.prog-day--today .prog-day__nom,.prog-day--today .prog-day__h{color:var(--noir)}
+.prog-day__tag{
+  display:inline-block;background:rgba(0,0,0,.18);color:var(--noir);
+  font-size:.48rem;font-weight:900;padding:.1rem .35rem;border-radius:50px;
+  margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.05em;
+}
+
+/* ── MENU ── */
+.menu-nav-wrap{
+  position:sticky;top:0;z-index:10;
+  background:rgba(250,250,250,.97);backdrop-filter:blur(8px);
+  padding:.55rem 1.1rem;border-bottom:1px solid var(--gris-bord);
+}
+#menu-nav-in{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none}
+#menu-nav-in::-webkit-scrollbar{display:none}
+#menu-nav-in .menu-pill{
+  background:#fff;color:var(--texte-2);border-color:var(--gris-bord);
+}
+#menu-nav-in .menu-pill:hover,#menu-nav-in .menu-pill.active{
+  background:var(--or);color:var(--noir);border-color:var(--or);
+}
+.menu-cat{padding:2rem 1.5rem 0;scroll-margin-top:112px}
+.menu-cat__title{
+  font-size:1.1rem;font-weight:900;color:var(--texte);
+  margin-bottom:1rem;display:flex;align-items:center;gap:.45rem;
+}
+.menu-cat__title .ico{color:var(--or)}
+.menu-items{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.75rem}
+.menu-item{
+  display:flex;align-items:center;gap:.75rem;
+  background:#fff;border-radius:14px;padding:.85rem 1rem;
+  box-shadow:var(--s1);border:1.5px solid transparent;
+  transition:border-color .15s,box-shadow .15s;position:relative;
+}
+.menu-item:hover{border-color:rgba(245,184,0,.35);box-shadow:var(--s2)}
+.menu-item__info{flex:1}
+.menu-item__nom{font-weight:800;font-size:.92rem;color:var(--texte)}
+.menu-item__ingr{font-size:.76rem;color:var(--texte-2);margin-top:.12rem;line-height:1.4}
+.menu-item__prix{font-weight:900;font-size:.9rem;color:var(--or-dk);white-space:nowrap}
+.menu-item__prix.nc{font-size:.72rem;color:var(--texte-2);font-weight:700;font-style:italic}
+.menu-item__prix-duo{display:flex;flex-direction:column;align-items:flex-end;gap:.05rem;white-space:nowrap}
+.menu-item__prix-duo .solo{font-weight:900;font-size:.9rem;color:var(--or-dk)}
+.menu-item__prix-duo .menu-tag{font-size:.65rem;color:var(--texte-2);font-weight:700}
+.options-bloc{background:rgba(245,184,0,.07);border:1.5px solid rgba(245,184,0,.18);border-radius:12px;padding:.85rem 1rem .9rem;margin:.25rem 0 1.5rem;display:flex;flex-direction:column;gap:.45rem}
+.options-title{font-size:.68rem;font-weight:900;color:var(--or-dk);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.1rem}
+.options-ligne{font-size:.75rem;color:var(--texte-2);line-height:1.55}
+.options-ligne strong{color:var(--texte)}
+.menu-item__right{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;flex-shrink:0}
+.sel-toggle{display:flex;gap:.2rem}
+.sel-opt{
+  min-width:38px;padding:.22rem .38rem;border-radius:8px;
+  border:1.5px solid var(--gris-bord);background:#fff;
+  font-family:'Nunito',sans-serif;font-size:.6rem;font-weight:800;
+  cursor:pointer;text-align:center;color:var(--texte-2);line-height:1.3;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.sel-opt.active{background:var(--or);border-color:var(--or);color:var(--noir)}
+.sel-opt__prix{display:block;font-size:.7rem;font-weight:900}
+.menu-item__add{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  background:var(--or);border:none;color:var(--noir);
+  font-size:1.2rem;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .15s;box-shadow:0 2px 8px var(--or-glow);
+}
+.menu-item__add:active{transform:scale(.9)}
+.menu-note{font-size:.76rem;color:var(--texte-2);font-style:italic;padding:.35rem 0 .5rem}
+.badge-sig{
+  background:var(--or);color:var(--noir);
+  font-size:.58rem;font-weight:900;padding:.08rem .4rem;
+  border-radius:50px;margin-left:.35rem;vertical-align:middle;letter-spacing:.04em;
+}
+.menu-end{padding:2rem 1.5rem 2.5rem}
+.commande-cta{display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap}
+.commande-cta__ou{font-size:.8rem;color:var(--texte-2);font-weight:700}
+
+/* ── INFOS ── */
+.infos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.info-card{
+  background:#fff;border-radius:16px;padding:1.25rem 1.1rem;
+  box-shadow:var(--s2);display:flex;align-items:flex-start;gap:.85rem;
+}
+.info-card__ico{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  background:rgba(245,184,0,.15);display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;
+}
+.info-card__label{font-size:.7rem;font-weight:900;color:var(--texte-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem}
+.info-card__val{font-size:.88rem;font-weight:700;color:var(--texte);line-height:1.5}
+
+/* ── FAB ── */
+.fab-cart{
+  position:fixed;bottom:24px;right:20px;z-index:90;
+  background:var(--or);color:var(--noir);border:none;
+  width:56px;height:56px;border-radius:50%;font-size:1.4rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px var(--or-glow);transition:transform .15s;
+}
+.fab-cart:active{transform:scale(.93)}
+.fab-badge{
+  position:absolute;top:-4px;right:-4px;width:20px;height:20px;
+  border-radius:50%;background:#E83820;color:#fff;
+  font-size:.65rem;font-weight:900;border:2px solid #fff;
+  display:none;align-items:center;justify-content:center;
+  animation:pop .35s cubic-bezier(.34,1.56,.64,1);
+}
+.fab-badge.show{display:flex}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* ── ASTUCE POPUP ── */
+.astuce-popup{
+  position:fixed;bottom:92px;right:16px;z-index:99;
+  background:#fff;border-radius:16px;padding:1rem 1.1rem .85rem;
+  width:232px;box-shadow:0 8px 32px rgba(0,0,0,.18);
+  border:1.5px solid var(--gris-bord);
+  transform:scale(.8) translateY(20px);opacity:0;pointer-events:none;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .25s;
+}
+.astuce-popup.show{transform:scale(1) translateY(0);opacity:1;pointer-events:auto}
+.astuce-popup__title{font-weight:900;font-size:.85rem;margin-bottom:.5rem}
+.astuce-popup__step{font-size:.76rem;color:#5A5A5A;line-height:1.6;padding-left:.1rem}
+.astuce-close{
+  position:absolute;top:8px;right:10px;background:none;
+  border:none;cursor:pointer;font-size:1rem;color:#999;
+}
+
+/* ── CART ── */
+.cart-overlay{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.cart-overlay.open{display:flex}
+.cart-modal{
+  background:#fff;border-radius:24px 24px 0 0;
+  width:100%;max-width:500px;max-height:90vh;
+  display:flex;flex-direction:column;
+  box-shadow:0 -8px 40px rgba(0,0,0,.25);
+  animation:slideUp .32s cubic-bezier(.22,1,.36,1);
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.cart-head{
+  padding:1.1rem 1.25rem .85rem;border-bottom:1px solid var(--gris-bord);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.cart-title{font-weight:900;font-size:1.05rem}
+.cart-close-btn{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--texte-2);padding:.3rem}
+.cart-body{flex:1;overflow-y:auto;padding:.75rem 1.25rem}
+.cart-empty{text-align:center;padding:2rem 0;color:var(--texte-2);font-size:.88rem}
+.cart-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.55rem 0;border-bottom:1px solid var(--gris);font-size:.88rem;
+}
+.cart-item__nom{font-weight:700;flex:1}
+.cart-item__qty{display:flex;align-items:center;gap:.4rem;margin:0 .75rem}
+.qty-btn{
+  width:24px;height:24px;border-radius:50%;
+  border:1.5px solid var(--gris-bord);background:#fff;
+  font-weight:900;font-size:.9rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .12s;
+}
+.qty-btn:hover{background:var(--or);border-color:var(--or)}
+.cart-item__prix{font-weight:900;color:var(--or-dk);width:54px;text-align:right}
+.cart-foot{padding:.85rem 1.25rem 1.25rem;border-top:1px solid var(--gris-bord);flex-shrink:0}
+.cart-total-row{display:flex;justify-content:space-between;font-weight:900;font-size:1rem;margin-bottom:.85rem}
+.cart-total-row span{color:var(--or-dk)}
+.cart-mode-toggle{
+  display:flex;border:1.5px solid var(--gris-bord);border-radius:12px;overflow:hidden;margin-bottom:.75rem;
+}
+.cart-mode-btn{
+  flex:1;padding:.5rem;text-align:center;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;
+  background:#fff;border:none;cursor:pointer;color:var(--texte-2);
+  transition:background .12s,color .12s;
+}
+.cart-mode-btn.active{background:var(--noir-2);color:#fff}
+#cart-adresse-wrap{display:none;margin-bottom:.75rem}
+.cart-input{
+  width:100%;border:1.5px solid var(--gris-bord);border-radius:10px;
+  padding:.55rem .85rem;font-family:inherit;font-size:.85rem;
+  outline:none;transition:border-color .15s;
+}
+.cart-input:focus{border-color:var(--or)}
+.cart-commentaire{
+  width:100%;border:1.5px solid var(--gris-bord);border-radius:10px;
+  padding:.55rem .85rem;font-family:inherit;font-size:.85rem;
+  margin-bottom:.75rem;outline:none;resize:none;
+  line-height:1.5;min-height:62px;transition:border-color .15s;
+}
+.cart-commentaire:focus{border-color:var(--or)}
+
+/* ── FOOTER ── */
+.footer{
+  background:var(--noir);color:rgba(255,255,255,.55);
+  text-align:center;padding:2.5rem 1.5rem;font-size:.78rem;line-height:1.9;
+}
+.footer a{color:var(--or);font-weight:700}
+.footer__logo{width:60px;margin:0 auto 1rem;opacity:.85}
+.footer__name{color:#fff;font-weight:900;font-size:1.05rem;margin-bottom:.2rem}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:600px){
+  .hero-logo{width:115px}
+  .infos-grid{grid-template-columns:1fr}
+  .section{padding:2rem 1rem}
+  .menu-cat{padding:1.5rem 1rem 0}
+  .menu-end{padding:1.5rem 1rem 2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="sticky-bar">
+  <div class="sticky-bar__left">
+    <img src="logo/logo detoure.png" alt="Le Must" class="sticky-bar__logo">
+    <span class="sticky-bar__name">Le Must</span>
+  </div>
+  <div class="sticky-bar__actions">
+    <a href="tel:0788816120" class="btn btn-or btn-sm">📞 Appeler</a>
+    <button class="btn btn-sm" style="background:#fff;color:var(--noir);" onclick="document.getElementById('cart-overlay').classList.add('open')">🛒 Commander</button>
+  </div>
+</div>
+
+<!-- STICKY NAV PILLS -->
+<div class="sticky-nav" id="sticky-nav" aria-label="Navigation rapide menu"></div>
+
+<!-- HOURS POPUP -->
+<div class="hp-popup" id="hp-popup">
+  <button class="hp-popup__close" id="hp-close">✕</button>
+  <div id="hp-badge" class="hp-badge"></div>
+  <div class="hp-jour" id="hp-jour"></div>
+  <div class="hp-horaire" id="hp-horaire"></div>
+  <div class="hp-bar-wrap"><div class="hp-bar"></div></div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto">
+    <source src="video fond/Create_a_premium_5-second_cine_Kling_30__51562.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <img src="logo/logo detoure.png" alt="Le Must" class="hero-logo">
+    <div class="hero-bottom">
+      <div class="hero-tagline">Toujours une longueur d'avance</div>
+      <div class="hero-sous">Tacos · Burgers · Sandwichs · Pizzas<br>115 Rue de la République · Rives (38)</div>
+      <div class="hero-tags">
+        <span class="hero-tag">Halal</span>
+        <span class="hero-tag">Sur place</span>
+        <span class="hero-tag">À emporter</span>
+        <span class="hero-tag">4,1★ Google</span>
+      </div>
+      <div class="hero-btns">
+        <a href="tel:0788816120" class="btn btn-or">📞 Appeler</a>
+        <button class="btn btn-outline-or" onclick="document.getElementById('cart-overlay').classList.add('open')">🛒 Commander</button>
+        <a href="https://maps.google.com/?q=Le+Must+115+Rue+de+la+République+Rives" target="_blank" rel="noopener" class="btn btn-outline-or">📍 Itinéraire</a>
+      </div>
+      <nav id="menu-nav" class="hero-nav" aria-label="Navigation menu" style="display:none">
+        <a href="#tacos"           class="menu-pill active">🌯 Tacos</a>
+        <a href="#burgers"         class="menu-pill">🍔 Burgers</a>
+        <a href="#sandwichs"       class="menu-pill">🥙 Sandwichs</a>
+        <a href="#pizzas"          class="menu-pill">🍕 Pizzas</a>
+        <a href="#assiettes"       class="menu-pill">🍽️ Assiettes</a>
+        <a href="#salades"         class="menu-pill">🥗 Salades</a>
+        <a href="#enfant"          class="menu-pill">👶 Enfant</a>
+        <a href="#etudiant"        class="menu-pill">🎓 Étudiant</a>
+        <a href="#accompagnements" class="menu-pill">🍟 Extras</a>
+        <a href="#boissons"        class="menu-pill">🥤 Boissons</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- CAROUSEL -->
+<div class="livre-section">
+  <div class="livre-wrap" id="livre-wrap">
+
+    <div class="livre-slide livre-active">
+      <img src="photos/inter.webp" alt="Intérieur Le Must — déco moderne noire et dorée" loading="lazy">
+      <div class="livre-overlay"></div>
+      <div class="livre-caption">
+        <div class="livre-caption__t">Une ambiance hors du commun</div>
+        <div class="livre-caption__s">Déco moderne, esprit champion</div>
+      </div>
+    </div>
+
+    <div class="livre-slide">
+      <img src="photos/salle a manger.webp" alt="Salle du Must — fauteuils noirs et tables marbre" loading="lazy">
+      <div class="livre-overlay"></div>
+      <div class="livre-caption">
+        <div class="livre-caption__t">Un cadre soigné à Rives</div>
+        <div class="livre-caption__s">Fauteuils design, tables marbre, lumière tamisée</div>
+      </div>
+    </div>
+
+    <div class="livre-slide">
+      <img src="photos/maxi tacos.webp" alt="Maxi Tacos Le Must — généreux et gourmand" loading="lazy">
+      <div class="livre-overlay"></div>
+      <div class="livre-caption">
+        <div class="livre-caption__t">Le Maxi Tacos</div>
+        <div class="livre-caption__s">Généreux, gourmand — toujours une longueur d'avance</div>
+      </div>
+    </div>
+
+    <div class="livre-slide">
+      <img src="photos/coin chill canape.webp" alt="Coin chill — banquettes et ambiance du Must" loading="lazy">
+      <div class="livre-overlay"></div>
+      <div class="livre-caption">
+        <div class="livre-caption__t">Le coin chill</div>
+        <div class="livre-caption__s">Pour les repas en groupe, entre amis</div>
+      </div>
+    </div>
+
+    <div class="livre-slide">
+      <img src="photos/menuu.webp" alt="Repas au Must — tacos frites et boissons" loading="lazy">
+      <div class="livre-overlay"></div>
+      <div class="livre-caption">
+        <div class="livre-caption__t">Fait avec soin, servi avec le sourire</div>
+        <div class="livre-caption__s">Tacos, frites croustillantes & sauces maison</div>
+      </div>
+    </div>
+
+    <div class="livre-slide">
+      <img src="photos/facade de jour.webp" alt="Façade Le Must à Rives" loading="lazy">
+      <div class="livre-overlay"></div>
+      <div class="livre-caption">
+        <div class="livre-caption__t">Facile à trouver, impossible d'oublier</div>
+        <div class="livre-caption__s">115 Rue de la République, Rives (38)</div>
+      </div>
+    </div>
+
+    <div class="livre-dots" id="livre-dots"></div>
+    <div class="livre-controls">
+      <button class="livre-btn" id="livre-prev" aria-label="Précédent">‹</button>
+      <button class="livre-btn" id="livre-next" aria-label="Suivant">›</button>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu" style="background:var(--noir-2);padding:2.5rem 1.5rem 0">
+  <div class="sh" style="margin-bottom:1.5rem">
+    <div class="sh__pill">La Carte</div>
+    <h2 style="color:#fff">Notre menu</h2>
+    <div class="sh__sub">Commandez directement via WhatsApp en 30 secondes</div>
+  </div>
+</section>
+<div class="menu-nav-wrap">
+  <nav id="menu-nav-in">
+    <a href="#tacos"           class="menu-pill active">🌯 Tacos</a>
+    <a href="#burgers"         class="menu-pill">🍔 Burgers</a>
+    <a href="#sandwichs"       class="menu-pill">🥙 Sandwichs</a>
+    <a href="#pizzas"          class="menu-pill">🍕 Pizzas</a>
+    <a href="#assiettes"       class="menu-pill">🍽️ Assiettes</a>
+    <a href="#salades"         class="menu-pill">🥗 Salades</a>
+    <a href="#enfant"          class="menu-pill">👶 Enfant</a>
+    <a href="#etudiant"        class="menu-pill">🎓 Étudiant</a>
+    <a href="#accompagnements" class="menu-pill">🍟 Extras</a>
+    <a href="#boissons"        class="menu-pill">🥤 Boissons</a>
+  </nav>
+</div>
+
+<!-- TACOS -->
+<div class="menu-cat" id="tacos">
+  <div class="menu-cat__title"><span class="ico">🌯</span> Tacos</div>
+  <p class="menu-note">Sauce fromagère incluse · <strong>Menu = + frites + boisson</strong></p>
+  <div class="menu-items">
+    <div class="menu-item" data-nom="Tacos Classic" data-prix="8">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Tacos Classic</div>
+        <div class="menu-item__ingr">1 viande, frites, fromage fondu, sauce fromagère au choix</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="8" data-label="seul">Seul<span class="sel-opt__prix">8,00 €</span></button>
+          <button class="sel-opt" data-prix="11.5" data-label="menu">Menu<span class="sel-opt__prix">11,50 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Maxi Tacos" data-prix="13.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Maxi Tacos</div>
+        <div class="menu-item__ingr">Format XXL — 2 viandes, 2 galettes, frites, fromage fondu, sauce fromagère</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="13.5" data-label="seul">Seul<span class="sel-opt__prix">13,50 €</span></button>
+          <button class="sel-opt" data-prix="17" data-label="menu">Menu<span class="sel-opt__prix">17,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Tacos Pizz" data-prix="11.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Tacos Pizz</div>
+        <div class="menu-item__ingr">Votre tacos dans une pâte à pizza, fromage fondu, sauce fromagère</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="11.5" data-label="seul">Seul<span class="sel-opt__prix">11,50 €</span></button>
+          <button class="sel-opt" data-prix="15" data-label="menu">Menu<span class="sel-opt__prix">15,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="options-bloc">
+    <div class="options-title">Personnalisez votre tacos</div>
+    <div class="options-ligne"><strong>Sauce fromagère au choix :</strong> gruyère · boursin · bleu</div>
+    <div class="options-ligne"><strong>Viande supplémentaire : +2,00 €</strong> — nuggets, kebab, sucuk, tenders, merguez, cordon bleu, escalope de poulet, viande hachée, poulet mariné tikka</div>
+    <div class="options-ligne"><strong>Garniture supplémentaire : +1,00 €</strong> — raclette, reblochon, mozzarella, emmental, kiri, chèvre, boursin, cheddar, olives, lardons, miel, poivrons, œuf</div>
+    <div class="options-ligne"><strong>Tacos gratiné :</strong> +2,50 € (classic) · +3,00 € (maxi) — raclette, reblochon, mozzarella, gruyère, cheddar, chèvre</div>
+    <div class="options-ligne"><strong>Toutes nos sauces :</strong> BBQ · blanche · moutarde · fish · gruyère · ketchup · mayonnaise · biggy burger · harissa · marocaine · samouraï · andalouse · algérienne · curry · brésil</div>
+  </div>
+</div>
+
+<!-- BURGERS -->
+<div class="menu-cat" id="burgers">
+  <div class="menu-cat__title"><span class="ico">🍔</span> Burgers</div>
+  <p class="menu-note">Sauces au choix pour tous les burgers · Menu = burger + frites + boisson</p>
+  <div class="menu-items">
+    <div class="menu-item" data-nom="Burger Le Must" data-prix="9.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Le Must <span class="badge-sig">SIGNATURE</span></div>
+        <div class="menu-item__ingr">Double steak, sauce maison, cheddar, garnitures premium</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="9.5" data-label="seul">Seul<span class="sel-opt__prix">9,50 €</span></button>
+          <button class="sel-opt" data-prix="12.5" data-label="menu">Menu<span class="sel-opt__prix">12,50 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Burger Le Big" data-prix="9.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Le Big</div>
+        <div class="menu-item__ingr">Double steak haché, double cheddar, crudités</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="9.5" data-label="seul">Seul<span class="sel-opt__prix">9,50 €</span></button>
+          <button class="sel-opt" data-prix="12.5" data-label="menu">Menu<span class="sel-opt__prix">12,50 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Burger Bap's" data-prix="8">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Bap's</div>
+        <div class="menu-item__ingr">Steak haché, galette de pomme de terre, 2 cheddars, crudités</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="8" data-label="seul">Seul<span class="sel-opt__prix">8,00 €</span></button>
+          <button class="sel-opt" data-prix="11" data-label="menu">Menu<span class="sel-opt__prix">11,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Burger Cheese" data-prix="6.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Cheese</div>
+        <div class="menu-item__ingr">Steak haché, cheddar fondant, cornichons</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="6.5" data-label="seul">Seul<span class="sel-opt__prix">6,50 €</span></button>
+          <button class="sel-opt" data-prix="9.5" data-label="menu">Menu<span class="sel-opt__prix">9,50 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Burger Fish" data-prix="6.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Fish</div>
+        <div class="menu-item__ingr">Pané de poisson, cheddar, sauce tartare</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="6.5" data-label="seul">Seul<span class="sel-opt__prix">6,50 €</span></button>
+          <button class="sel-opt" data-prix="9" data-label="menu">Menu<span class="sel-opt__prix">9,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Burger Chicken" data-prix="8">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Chicken</div>
+        <div class="menu-item__ingr">Blanc de poulet croustillant, cheddar, crudités</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="8" data-label="seul">Seul<span class="sel-opt__prix">8,00 €</span></button>
+          <button class="sel-opt" data-prix="10.5" data-label="menu">Menu<span class="sel-opt__prix">10,50 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Burger Raclette" data-prix="8">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Raclette</div>
+        <div class="menu-item__ingr">Steak haché, fondue de raclette, crudités</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="8" data-label="seul">Seul<span class="sel-opt__prix">8,00 €</span></button>
+          <button class="sel-opt" data-prix="11" data-label="menu">Menu<span class="sel-opt__prix">11,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Burger Chèvre Miel" data-prix="8">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Chèvre Miel</div>
+        <div class="menu-item__ingr">Steak haché, fromage de chèvre, miel, crudités</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="8" data-label="seul">Seul<span class="sel-opt__prix">8,00 €</span></button>
+          <button class="sel-opt" data-prix="10.5" data-label="menu">Menu<span class="sel-opt__prix">10,50 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SANDWICHS -->
+<div class="menu-cat" id="sandwichs">
+  <div class="menu-cat__title"><span class="ico">🥙</span> Sandwichs</div>
+  <p class="menu-note">Sauces au choix · Menu = sandwich + frites + boisson</p>
+  <div class="menu-items">
+    <div class="menu-item" data-nom="Sandwich Kebab Classic" data-prix="6.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Kebab Classic</div>
+        <div class="menu-item__ingr">Viande de kebab grillée, crudités, sauce au choix</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="6.5" data-label="seul">Seul<span class="sel-opt__prix">6,50 €</span></button>
+          <button class="sel-opt" data-prix="9" data-label="menu">Menu<span class="sel-opt__prix">9,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Sandwich L'Américain" data-prix="6.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">L'Américain</div>
+        <div class="menu-item__ingr">2 steaks hachés, 2 cheddars, crudités, sauce au choix</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="6.5" data-label="seul">Seul<span class="sel-opt__prix">6,50 €</span></button>
+          <button class="sel-opt" data-prix="9" data-label="menu">Menu<span class="sel-opt__prix">9,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Sandwich Le Must" data-prix="7">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Le Must <span class="badge-sig">SIGNATURE</span></div>
+        <div class="menu-item__ingr">Poulet mariné tikka, œuf, jambon de dinde, cheddar, crudités, sauce au choix</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="7" data-label="seul">Seul<span class="sel-opt__prix">7,00 €</span></button>
+          <button class="sel-opt" data-prix="10" data-label="menu">Menu<span class="sel-opt__prix">10,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PIZZAS -->
+<div class="menu-cat" id="pizzas">
+  <div class="menu-cat__title"><span class="ico">🍕</span> Pizzas</div>
+  <div class="menu-items">
+    <div class="menu-item" data-nom="Pizza Le Must" data-prix="9.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Le Must <span class="badge-sig">SIGNATURE</span></div>
+        <div class="menu-item__ingr">Poulet mariné tikka, œuf, jambon de dinde, emmental, mozzarella</div>
+      </div>
+      <div class="menu-item__prix">9,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Pizza Chèvre" data-prix="9">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Chèvre</div>
+        <div class="menu-item__ingr">Emmental, fromage de chèvre, miel, mozzarella</div>
+      </div>
+      <div class="menu-item__prix">9,00 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Pizza Kebab" data-prix="9">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Kebab</div>
+        <div class="menu-item__ingr">Viande de kebab, emmental, oignons, mozzarella</div>
+      </div>
+      <div class="menu-item__prix">9,00 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Pizza Tartiflette" data-prix="9.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Tartiflette</div>
+        <div class="menu-item__ingr">Pommes de terre, lardons, oignons, reblochon, emmental, mozzarella</div>
+      </div>
+      <div class="menu-item__prix">9,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Pizza Ravioles" data-prix="10">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Ravioles</div>
+        <div class="menu-item__ingr">Ravioles, saumon, mozzarella</div>
+      </div>
+      <div class="menu-item__prix">10,00 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSIETTES -->
+<div class="menu-cat" id="assiettes">
+  <div class="menu-cat__title"><span class="ico">🍽️</span> Nos Assiettes</div>
+  <p class="menu-note">Viande(s) grillée(s) au choix · crudités · frites · sauce maison</p>
+  <div class="menu-items">
+    <div class="menu-item" data-nom="Assiette 1 viande" data-prix="11.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Assiette 1 viande</div>
+        <div class="menu-item__ingr">1 viande au choix, crudités, frites, sauce</div>
+      </div>
+      <div class="menu-item__prix">11,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Assiette 2 viandes" data-prix="13.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Assiette 2 viandes</div>
+        <div class="menu-item__ingr">2 viandes au choix, crudités, frites, sauce</div>
+      </div>
+      <div class="menu-item__prix">13,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Assiette 3 viandes" data-prix="15.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Assiette 3 viandes</div>
+        <div class="menu-item__ingr">Le festin du Must — 3 viandes, crudités, frites, sauce</div>
+      </div>
+      <div class="menu-item__prix">15,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+  </div>
+</div>
+
+<!-- SALADES -->
+<div class="menu-cat" id="salades">
+  <div class="menu-cat__title"><span class="ico">🥗</span> Salades</div>
+  <div class="menu-items">
+    <div class="menu-item" data-nom="Salade César" data-prix="9">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Salade César</div>
+        <div class="menu-item__ingr">Escalope de poulet grillée, salade, tomate, mozzarella, pignons de pin</div>
+      </div>
+      <div class="menu-item__prix">9,00 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Salade Chèvre Chaud" data-prix="9">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Chèvre Chaud</div>
+        <div class="menu-item__ingr">Fromage de chèvre sur pain toasté, salade, tomate, mozzarella</div>
+      </div>
+      <div class="menu-item__prix">9,00 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Salade Chicken" data-prix="9">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Chicken</div>
+        <div class="menu-item__ingr">Tenders de poulet, salade, tomate, fromage kiri, pignons de pin</div>
+      </div>
+      <div class="menu-item__prix">9,00 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+  </div>
+</div>
+
+<!-- MENU ENFANT -->
+<div class="menu-cat" id="enfant">
+  <div class="menu-cat__title"><span class="ico">👶</span> Menu Enfant</div>
+  <div class="menu-items">
+    <div class="menu-item" data-nom="Menu Enfant" data-prix="8.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Menu Enfant</div>
+        <div class="menu-item__ingr">Mini tacos, nuggets ou burger · frites · Capri-Sun · 🎁 cadeau surprise</div>
+      </div>
+      <div class="menu-item__prix">8,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+  </div>
+</div>
+
+<!-- MENU ÉTUDIANT -->
+<div class="menu-cat" id="etudiant">
+  <div class="menu-cat__title"><span class="ico">🎓</span> Menu Étudiant</div>
+  <div class="menu-items">
+    <div class="menu-item" data-nom="Menu Étudiant" data-prix="8.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Menu Étudiant</div>
+        <div class="menu-item__ingr">Tacos classic + boisson au choix</div>
+      </div>
+      <div class="menu-item__prix">8,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+  </div>
+</div>
+
+<!-- ACCOMPAGNEMENTS -->
+<div class="menu-cat" id="accompagnements">
+  <div class="menu-cat__title"><span class="ico">🍟</span> Accompagnements</div>
+  <div class="menu-items">
+    <div class="menu-item" data-nom="Tenders" data-prix="3.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Tenders</div>
+        <div class="menu-item__ingr">Panés croustillants</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="3.5" data-label="x3">x3<span class="sel-opt__prix">3,50 €</span></button>
+          <button class="sel-opt" data-prix="6.5" data-label="x6">x6<span class="sel-opt__prix">6,50 €</span></button>
+          <button class="sel-opt" data-prix="9" data-label="x9">x9<span class="sel-opt__prix">9,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Jalapeños" data-prix="3.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Jalapeños</div>
+        <div class="menu-item__ingr">Piquants et fondants</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="3.5" data-label="x3">x3<span class="sel-opt__prix">3,50 €</span></button>
+          <button class="sel-opt" data-prix="6.5" data-label="x6">x6<span class="sel-opt__prix">6,50 €</span></button>
+          <button class="sel-opt" data-prix="9" data-label="x9">x9<span class="sel-opt__prix">9,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Bouchées Camembert" data-prix="3">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Bouchées Camembert</div>
+        <div class="menu-item__ingr">Cœur fondant, panure croustillante</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="3" data-label="x3">x3<span class="sel-opt__prix">3,00 €</span></button>
+          <button class="sel-opt" data-prix="6.5" data-label="x6">x6<span class="sel-opt__prix">6,50 €</span></button>
+          <button class="sel-opt" data-prix="8" data-label="x9">x9<span class="sel-opt__prix">8,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Sticks Mozzarella" data-prix="3">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Sticks Mozzarella</div>
+        <div class="menu-item__ingr">Filants à souhait</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="3" data-label="x3">x3<span class="sel-opt__prix">3,00 €</span></button>
+          <button class="sel-opt" data-prix="6.5" data-label="x6">x6<span class="sel-opt__prix">6,50 €</span></button>
+          <button class="sel-opt" data-prix="8" data-label="x9">x9<span class="sel-opt__prix">8,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Nuggets" data-prix="3">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Nuggets</div>
+        <div class="menu-item__ingr">Poulet croustillant</div>
+      </div>
+      <div class="menu-item__right">
+        <div class="sel-toggle">
+          <button class="sel-opt active" data-prix="3" data-label="x3">x3<span class="sel-opt__prix">3,00 €</span></button>
+          <button class="sel-opt" data-prix="5.5" data-label="x6">x6<span class="sel-opt__prix">5,50 €</span></button>
+          <button class="sel-opt" data-prix="10" data-label="x12">x12<span class="sel-opt__prix">10,00 €</span></button>
+        </div>
+        <button class="menu-item__add" aria-label="Ajouter">+</button>
+      </div>
+    </div>
+    <div class="menu-item" data-nom="Frites Petite" data-prix="3">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Frites — Petite</div>
+        <div class="menu-item__ingr">Portion individuelle</div>
+      </div>
+      <div class="menu-item__prix">3,00 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Frites Grande" data-prix="4">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Frites — Grande</div>
+        <div class="menu-item__ingr">Portion à partager</div>
+      </div>
+      <div class="menu-item__prix">4,00 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOISSONS & DESSERTS -->
+<div class="menu-cat" id="boissons">
+  <div class="menu-cat__title"><span class="ico">🥤</span> Boissons & Desserts</div>
+  <div class="menu-items">
+    <div class="menu-item" data-nom="Canette 33cl" data-prix="1.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Canette 33cl</div>
+        <div class="menu-item__ingr">Coca-Cola, Schweppes, Pepsi… selon arrivage</div>
+      </div>
+      <div class="menu-item__prix">1,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Bouteille 1,5L" data-prix="4">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Bouteille 1,5 L</div>
+        <div class="menu-item__ingr">À partager</div>
+      </div>
+      <div class="menu-item__prix">4,00 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Eau minérale 50cl" data-prix="1.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Eau minérale 50cl</div>
+        <div class="menu-item__ingr">Plate</div>
+      </div>
+      <div class="menu-item__prix">1,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Café Nespresso" data-prix="1">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Café Nespresso</div>
+        <div class="menu-item__ingr">Espresso · allongé</div>
+      </div>
+      <div class="menu-item__prix">1,00 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Tiramisu" data-prix="3.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Tiramisu</div>
+        <div class="menu-item__ingr">Fait maison</div>
+      </div>
+      <div class="menu-item__prix">3,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Tarte Daim" data-prix="2.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Tarte Daim</div>
+        <div class="menu-item__ingr">Caramel croustillant</div>
+      </div>
+      <div class="menu-item__prix">2,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+    <div class="menu-item" data-nom="Häagen-Dazs" data-prix="5.5">
+      <div class="menu-item__info">
+        <div class="menu-item__nom">Häagen-Dazs</div>
+        <div class="menu-item__ingr">Parfum au choix</div>
+      </div>
+      <div class="menu-item__prix">5,50 €</div>
+      <button class="menu-item__add" aria-label="Ajouter">+</button>
+    </div>
+  </div>
+</div>
+
+<div class="menu-end">
+  <div class="commande-cta">
+    <a href="tel:0788816120" class="btn btn-noir">📞 Appeler</a>
+    <span class="commande-cta__ou">ou</span>
+    <button class="btn btn-wa" onclick="document.getElementById('cart-overlay').classList.add('open')">🛒 Commander sur WhatsApp</button>
+  </div>
+</div>
+
+<!-- INFOS PRATIQUES -->
+<section class="section section--or" id="infos">
+  <div class="sh reveal">
+    <div class="sh__pill">Nous trouver</div>
+    <h2>Infos pratiques</h2>
+  </div>
+  <div class="infos-grid">
+    <div class="info-card reveal">
+      <div class="info-card__ico">📍</div>
+      <div>
+        <div class="info-card__label">Adresse</div>
+        <div class="info-card__val">115 Rue de la République<br>38140 Rives</div>
+      </div>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-card__ico">📞</div>
+      <div>
+        <div class="info-card__label">Téléphone</div>
+        <a href="tel:0788816120" class="info-card__val" style="color:var(--texte)">07 88 81 61 20</a>
+      </div>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-card__ico">🕐</div>
+      <div>
+        <div class="info-card__label">Horaires</div>
+        <div class="info-card__val">
+          Lun : 18h – 22h<br>
+          Mar–Sam : 11h–14h · 18h–22h<br>
+          Dim : 18h – 22h
+        </div>
+      </div>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-card__ico">💳</div>
+      <div>
+        <div class="info-card__label">Services</div>
+        <div class="info-card__val">CB · Ticket Restaurant<br>Sur place · À emporter<br>WiFi · Terrasse · Chaises hautes</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:1.5rem">
+    <a href="https://maps.google.com/?q=Le+Must+115+Rue+de+la+République+Rives" target="_blank" rel="noopener" class="btn btn-noir">
+      📍 Ouvrir dans Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <img src="logo/logo detoure.png" alt="Le Must" class="footer__logo">
+  <div class="footer__name">Le Must</div>
+  <div>115 Rue de la République · 38140 Rives</div>
+  <div><a href="tel:0788816120">07 88 81 61 20</a></div>
+  <div style="margin-top:.75rem;font-size:.7rem;opacity:.4">Site réalisé par Pack Resto Digital · 2026</div>
+</footer>
+
+<!-- FAB -->
+<button class="fab-cart" id="fab-cart" aria-label="Ouvrir le panier">
+  🛒<span class="fab-badge" id="fab-badge">0</span>
+</button>
+
+<!-- ASTUCE POPUP -->
+<div class="astuce-popup" id="astuce-popup">
+  <button class="astuce-close" id="astuce-close">✕</button>
+  <div class="astuce-popup__title">💡 Commander c'est simple !</div>
+  <div class="astuce-popup__step">① Ajoutez vos plats au panier 🛒</div>
+  <div class="astuce-popup__step">② Choisissez à emporter ou sur place</div>
+  <div class="astuce-popup__step">③ Envoyez sur WhatsApp — réponse rapide !</div>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay">
+  <div class="cart-modal">
+    <div class="cart-head">
+      <div class="cart-title">🛒 Mon panier</div>
+      <button class="cart-close-btn" id="cart-close">✕</button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">Votre panier est vide — ajoutez des plats depuis le menu 👆</div>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-total-row">Total estimé <span id="cart-total">0,00 €</span></div>
+      <div class="cart-mode-toggle">
+        <button class="cart-mode-btn active" data-mode="emporter">À emporter</button>
+        <button class="cart-mode-btn" data-mode="sur-place">Sur place</button>
+        <button class="cart-mode-btn" data-mode="livraison">Livraison</button>
+      </div>
+      <div id="cart-adresse-wrap">
+        <input type="text" class="cart-input" id="cart-adresse" placeholder="Votre adresse de livraison">
+      </div>
+      <textarea class="cart-commentaire" id="cart-commentaire"
+        placeholder="💬 Commentaire — allergènes, sans oignon, cuisson spéciale…"
+        rows="2"></textarea>
+      <button class="btn btn-wa" id="cart-send" style="width:100%;justify-content:center;font-size:.92rem">
+        📲 Envoyer ma commande sur WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { inView, animate } from 'https://cdn.jsdelivr.net/npm/motion@11/+esm';
+inView('.reveal', el => {
+  animate(el, { opacity: [0,1], y: [22,0] }, { duration: .55, easing: [.22,1,.36,1] });
+});
+</script>
+
+<script>
+(function(){
+  var PHONE = '33788816120';
+
+  /* ── STICKY BAR + NAV PILLS ── */
+  var stickyBar = document.getElementById('sticky-bar');
+  var stickyNav = document.getElementById('sticky-nav');
+  document.querySelectorAll('#menu-nav .menu-pill').forEach(function(p){
+    stickyNav.appendChild(p.cloneNode(true));
+  });
+  window.addEventListener('scroll', function(){
+    var show = window.scrollY > 120;
+    stickyBar.classList.toggle('visible', show);
+    stickyNav.classList.toggle('visible', show);
+  }, { passive: true });
+
+  /* ── HOURS POPUP ── */
+  var JOURS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  var H = {
+    0:[null,null,18*60,22*60],
+    1:[null,null,18*60,22*60],
+    2:[11*60,14*60,18*60,22*60],
+    3:[11*60,14*60,18*60,22*60],
+    4:[11*60,14*60,18*60,22*60],
+    5:[11*60,14*60,18*60,22*60],
+    6:[11*60,14*60,18*60,22*60]
+  };
+  var H_LABEL = {
+    0:'Ce soir : 18h00 – 22h00',
+    1:'Ce soir : 18h00 – 22h00',
+    2:'Midi : 11h–14h · Soir : 18h–22h',
+    3:'Midi : 11h–14h · Soir : 18h–22h',
+    4:'Midi : 11h–14h · Soir : 18h–22h',
+    5:'Midi : 11h–14h · Soir : 18h–22h',
+    6:'Midi : 11h–14h · Soir : 18h–22h'
+  };
+  var now = new Date(); var day = now.getDay(); var hm = now.getHours()*60+now.getMinutes();
+  var h = H[day];
+  var open = (h[0]!==null && hm>=h[0] && hm<h[1]) || (h[2]!==null && hm>=h[2] && hm<h[3]);
+  var badge = document.getElementById('hp-badge');
+  badge.textContent = open ? '● Ouvert maintenant' : '● Fermé actuellement';
+  badge.className = 'hp-badge ' + (open ? 'ouvert' : 'ferme');
+  document.getElementById('hp-jour').textContent = JOURS[day];
+  document.getElementById('hp-horaire').textContent = H_LABEL[day];
+  var popup = document.getElementById('hp-popup');
+  setTimeout(function(){ popup.classList.add('show'); }, 800);
+  var hpTimer = setTimeout(function(){ popup.classList.remove('show'); }, 30800);
+  document.getElementById('hp-close').addEventListener('click', function(){
+    clearTimeout(hpTimer); popup.classList.remove('show');
+  });
+
+
+  /* ── CAROUSEL ── */
+  var slides = document.querySelectorAll('.livre-slide');
+  var dotsWrap = document.getElementById('livre-dots');
+  var cur = 0; var autoTimer;
+  slides.forEach(function(_,i){
+    var dot = document.createElement('div');
+    dot.className='livre-dot'+(i===0?' active':'');
+    dot.addEventListener('click', function(){ go(i); });
+    dotsWrap.appendChild(dot);
+  });
+  function updateDots(){
+    document.querySelectorAll('.livre-dot').forEach(function(d,i){
+      d.classList.toggle('active', i===cur);
+    });
+  }
+  function go(next){
+    if(next===cur||next<0||next>=slides.length) return;
+    var prev=cur; cur=next;
+    slides[prev].classList.add('livre-exit');
+    slides[prev].classList.remove('livre-active');
+    slides[cur].classList.add('livre-enter');
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        slides[cur].classList.remove('livre-enter');
+        slides[cur].classList.add('livre-active');
+        setTimeout(function(){ slides[prev].classList.remove('livre-exit'); }, 700);
+      });
+    });
+    updateDots(); resetAuto();
+  }
+  function resetAuto(){
+    clearInterval(autoTimer);
+    autoTimer = setInterval(function(){ go((cur+1)%slides.length); }, 4800);
+  }
+  document.getElementById('livre-prev').addEventListener('click', function(){ go((cur-1+slides.length)%slides.length); });
+  document.getElementById('livre-next').addEventListener('click', function(){ go((cur+1)%slides.length); });
+  var ts=0;
+  document.getElementById('livre-wrap').addEventListener('touchstart', function(e){ ts=e.touches[0].clientX; },{passive:true});
+  document.getElementById('livre-wrap').addEventListener('touchend', function(e){
+    var d=ts-e.changedTouches[0].clientX;
+    if(Math.abs(d)>40) go(d>0?(cur+1)%slides.length:(cur-1+slides.length)%slides.length);
+  },{passive:true});
+  resetAuto();
+
+  /* ── MENU PILLS ACTIVE ── */
+  var pillObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id=e.target.id;
+        document.querySelectorAll('.menu-pill').forEach(function(p){
+          p.classList.toggle('active', p.getAttribute('href')==='#'+id);
+        });
+      }
+    });
+  }, { threshold:0.3, rootMargin:'-112px 0px 0px 0px' });
+  ['tacos','burgers','sandwichs','pizzas','assiettes','salades','enfant','etudiant','accompagnements','boissons'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) pillObs.observe(el);
+  });
+
+  /* ── PANIER ── */
+  var cart = {};
+  var cartMode = 'emporter';
+
+  function addToCart(nom, prix){
+    if(!cart[nom]) cart[nom]={ nom:nom, prix:parseFloat(prix)||0, qty:0 };
+    cart[nom].qty++;
+    renderCart(); updateBadge();
+    document.getElementById('cart-overlay').classList.add('open');
+  }
+
+  function renderCart(){
+    var body = document.getElementById('cart-body');
+    var empty = document.getElementById('cart-empty');
+    var keys = Object.keys(cart).filter(function(k){ return cart[k].qty>0; });
+    body.querySelectorAll('.cart-item').forEach(function(el){ el.remove(); });
+    if(!keys.length){ empty.style.display='block'; document.getElementById('cart-total').textContent='0,00 €'; return; }
+    empty.style.display='none';
+    var total=0;
+    keys.forEach(function(k){
+      var it=cart[k]; total+=it.prix*it.qty;
+      var div=document.createElement('div');
+      div.className='cart-item'; div.dataset.key=k;
+      div.innerHTML='<div class="cart-item__nom">'+k+'</div>'+
+        '<div class="cart-item__qty">'+
+        '<button class="qty-btn" data-action="minus" data-key="'+k+'">−</button>'+
+        '<span>'+it.qty+'</span>'+
+        '<button class="qty-btn" data-action="plus" data-key="'+k+'">+</button>'+
+        '</div>'+
+        '<div class="cart-item__prix">'+(it.prix>0?(it.prix*it.qty).toFixed(2).replace('.',',')+'&nbsp;€':'—')+'</div>';
+      body.insertBefore(div,empty);
+    });
+    document.getElementById('cart-total').innerHTML = total>0 ? total.toFixed(2).replace('.',',')+'&nbsp;€' : 'prix à confirmer';
+  }
+
+  function updateBadge(){
+    var n=Object.values(cart).reduce(function(s,i){ return s+i.qty; },0);
+    var b=document.getElementById('fab-badge');
+    b.textContent=n; b.classList.toggle('show',n>0);
+  }
+
+  document.addEventListener('click', function(e){
+    if(e.target.closest('.sel-opt')){
+      var opt=e.target.closest('.sel-opt');
+      opt.closest('.sel-toggle').querySelectorAll('.sel-opt').forEach(function(o){o.classList.remove('active');});
+      opt.classList.add('active');
+      return;
+    }
+    if(e.target.classList.contains('menu-item__add')){
+      var it=e.target.closest('.menu-item');
+      var activeOpt=it.querySelector('.sel-opt.active');
+      if(activeOpt){
+        addToCart(it.dataset.nom+' ('+activeOpt.dataset.label+')', activeOpt.dataset.prix);
+      } else {
+        addToCart(it.dataset.nom, it.dataset.prix);
+      }
+    }
+    if(e.target.classList.contains('qty-btn')){
+      var k=e.target.dataset.key;
+      if(e.target.dataset.action==='plus') cart[k].qty++;
+      else{ cart[k].qty--; if(cart[k].qty<=0) delete cart[k]; }
+      renderCart(); updateBadge();
+    }
+    if(e.target.classList.contains('cart-mode-btn')){
+      document.querySelectorAll('.cart-mode-btn').forEach(function(b){ b.classList.remove('active'); });
+      e.target.classList.add('active'); cartMode=e.target.dataset.mode;
+      document.getElementById('cart-adresse-wrap').style.display=cartMode==='livraison'?'block':'none';
+    }
+  });
+
+  document.getElementById('fab-cart').addEventListener('click', function(){
+    document.getElementById('cart-overlay').classList.add('open');
+  });
+  document.getElementById('cart-close').addEventListener('click', function(){
+    document.getElementById('cart-overlay').classList.remove('open');
+  });
+  document.getElementById('cart-overlay').addEventListener('click', function(e){
+    if(e.target===this) this.classList.remove('open');
+  });
+
+  document.getElementById('cart-send').addEventListener('click', function(){
+    var keys=Object.keys(cart).filter(function(k){ return cart[k].qty>0; });
+    if(!keys.length){ alert('Ajoutez au moins un plat au panier !'); return; }
+    var msg='Bonjour Le Must 👋\n\nVoici ma commande :\n\n';
+    keys.forEach(function(k){ msg+='• '+cart[k].qty+'× '+k+'\n'; });
+    var total=Object.values(cart).reduce(function(s,i){ return s+i.prix*i.qty; },0);
+    if(total>0) msg+='\n💶 *Total estimé : '+total.toFixed(2).replace('.',',')+'€*';
+    msg+='\n📦 Mode : '+(cartMode==='livraison'?'Livraison à '+document.getElementById('cart-adresse').value:cartMode==='sur-place'?'Sur place':'À emporter');
+    var com=document.getElementById('cart-commentaire').value.trim();
+    if(com) msg+='\n💬 Note : '+com;
+    msg+='\n\nMerci ! ⭐';
+    window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank');
+  });
+
+  /* ── ASTUCE ── */
+  var AKEY='lemust_astuce_seen';
+  if(!localStorage.getItem(AKEY)){
+    setTimeout(function(){ document.getElementById('astuce-popup').classList.add('show'); },4000);
+  }
+  document.getElementById('astuce-close').addEventListener('click', function(){
+    document.getElementById('astuce-popup').classList.remove('show');
+    localStorage.setItem(AKEY,'1');
+  });
+
+})();
+</script>
+
+<!-- ══ CE QU'IL RESTE À FAIRE CÔTÉ RESTAURATEUR ══
+  ✅ Carte complète avec tous les prix intégrés
+  ✅ Numéro WhatsApp confirmé : +33 7 88 81 61 20
+  ✅ Horaires confirmés (fermeture 22h00)
+  → Créer un compte Netlify (gratuit) → Fabien aide en 10 min
+  → Choisir un nom de domaine (lemustrives.fr ?)
+  → Mettre à jour l'URL dans la fiche Google Business
+-->
+</body>
+</html>

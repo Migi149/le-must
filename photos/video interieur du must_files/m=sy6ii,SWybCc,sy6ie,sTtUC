@@ -1,0 +1,20 @@
+loaded_h_0(function(_){var window=this;
+_.rsr=_.y("SWybCc",[_.wi,_.jsr]);
+_.v("SWybCc");
+var iQD=function(a,b){var c=a.zT,d=a.nD,e=a.aR;c=c===void 0?-1:c;var f=a.cfa,g=a.Vic,h=a.qma,k=a.P7a,l=a.APa,n=a.zFa;a=_.Q();b=_.vq("of")({nD:d,aR:e,zT:c,cfa:f,Vic:g,qma:h,P7a:k,APa:l,zFa:n},b);return _.O(a,b)};
+_.uq("of","",0,function(a,b){var c=a.nD,d=a.aR,e=a.zT,f=a.cfa,g=a.Vic,h=a.qma,k=a.P7a,l=a.zFa,n=b.Zg;a=_.Q();var q,r,t=((r=n==null?void 0:(q=n.getViewport())==null?void 0:_.ci(q))!=null?r:375)*2,z,E;q=((E=n==null?void 0:(z=n.getViewport())==null?void 0:_.di(z,2))!=null?E:812)*2;var H,N;z=_.Iq(_.$E(_.wD(c.getUrl()),l?(new _.RE).setSize(l):_.zXc(_.QE((new _.RE).setSize(Math.max(t,q)),t).setHeight(q),(N=n==null?void 0:(H=_.ebh(n))==null?void 0:_.ei(H,2))!=null?N:!1),k!=null?k:!1));k=(0,_.lq)(z);if(f){var P;
+let ia,ha,ua,Ba,Fa,cb,Ua;g=((cb=(P=_.Uu(c))==null?void 0:(ia=_.V_(P))==null?void 0:(ha=_.Qfs(ia))==null?void 0:_.di(ha,1))!=null?cb:0)*(t/((Ua=(ua=_.Uu(c))==null?void 0:(Ba=_.V_(ua))==null?void 0:(Fa=_.Qfs(Ba))==null?void 0:_.di(Fa,2))!=null?Ua:0))>.85*q?" OVigJe":""}else g=g?" OVigJe":" pFuEAd";P="aQg20b"+g;var T,aa,ba,la;d={JWa:_.lWh(_.kWh(new _.mWh,_.uD(k))),aR:d,zT:e,QYa:(T=_.Uu(c))==null?void 0:(aa=_.Tu(T))==null?void 0:_.u(aa,3),caption:(ba=_.Uu(c))==null?void 0:(la=_.Tu(ba))==null?void 0:la.iN(),
+kib:P,cfa:f,qma:h,nD:c};b=_.vq("pf")(d,b);_.O(a,b);return a});
+_.uq("pf","",0,function(a,b){var c=a.JWa,d=a.aR,e=a.zT,f=a.QYa,g=a.caption,h=a.kib,k=a.cfa,l=a.qma;a=a.nD;k=_.M(_.Q(),'<div class="'+_.K("tgjzDe")+(k?" "+_.K("R7QL8d"):"")+(_.Xfs?" "+_.K("yPXske"):"")+'" jscontroller="'+_.K("SWybCc")+'" jsaction="'+_.K("BFSNpb")+":"+_.K("BrLHSc")+';" data-index="'+_.K(d)+'" data-sfwhp="'+_.K(k!=null?k:!1)+'"'+(_.Xfs?' data-ved=""'+_.Oh("Dnz1jb",[],"data-ved"):"")+">");f=f?"Photo de "+f:"Photo";d=d===e;if(_.Xfs){var n;let t,z;b=a?(n=_.Uu(a))==null?void 0:(t=_.V_(n))==
+null?void 0:(z=_.Qfs(t))==null?void 0:_.di(z,2):null;var q,r;let E;n=a?(q=_.Uu(a))==null?void 0:(r=_.V_(q))==null?void 0:(E=_.Qfs(r))==null?void 0:_.di(E,1):null;q=_.M(k,'<img src="'+_.K(_.Kq(_.wD(a==null?void 0:a.getUrl())))+'" alt="'+_.K(f)+'" class="'+_.K("H5k6e")+'" style="'+(b&&n?"width: min(100vw, calc(100vh * "+_.K(_.L(b))+" / "+_.K(_.L(n))+")); height: min(100vh, calc(100vw * "+_.K(_.L(n))+" / "+_.K(_.L(b))+"));":"width: auto; height: auto; max-width: 100vw; max-height: 100vh;")+'">');r=(0,_.iq)('<div class="'+
+_.K("wGtcie")+'"></div>');_.O(q,r)}else _.O(k,_.hQD(b,c,d?1:3,d?"load:trigger.aMp9Zb;":"",void 0,(0,_.mq)("alt="+_.Bq(f)),h));_.M(_.O(k,l?_.jQD(g):""),"</div>");return k});_.jQD=function(a){return(0,_.iq)(a?'<div class="'+_.K("kHbGF")+'">'+_.jq(a)+"</div>":"")};var kQD=class extends _.Es{static Ta(){return{Mc:{soy:_.gq},model:{Gla:_.tOD}}}constructor(a){super(a.Oa);this.renderer=a.Mc.soy;this.Uw=a.model.Gla;this.aR=_.Cd(this.EJ("index"),0);this.cfa=_.ni(this.getData("sfwhp"),!1)}oa(){if(this.aR===this.Uw.oa){var a=_.nOD(this.Uw);this.getRoot().replaceWith(this.renderer.Md(iQD,{nD:a,aR:this.aR,cfa:this.cfa,qma:!_.sOD(this.Uw)}));this.Uw.notify("H80Zwb")}}};kQD.prototype.$wa$BrLHSc=function(){return this.oa};_.Gs(_.rsr,kQD);
+_.uq("of","",1,function(a,b){var c=a.nD,d=a.aR,e=a.zT,f=a.cfa,g=a.qma,h=a.P7a,k=a.APa,l=b.Zg;a=_.Q();var n=l&&_.rE(l)?_.rE(l)>1?2:1:1,q=680*n;n*=510;var r,t;l=_.Iq(_.$E(_.wD(c.getUrl()),_.zXc(_.QE((new _.RE).setSize(Math.max(q,n)),q).setHeight(n),(t=l==null?void 0:(r=_.ebh(l))==null?void 0:_.ei(r,2))!=null?t:!1),h!=null?h:!1));h=(0,_.lq)(l);var z,E,H,N;d={JWa:_.lWh(_.kWh(new _.mWh,_.uD(h))),aR:d,zT:e,QYa:(z=_.Uu(c))==null?void 0:(E=_.Tu(z))==null?void 0:_.u(E,3),caption:(H=_.Uu(c))==null?void 0:(N=
+_.Tu(H))==null?void 0:N.iN(),kib:"aQg20b"+(k&&!f?" r23aId":""),cfa:f,qma:g};b=_.vq("pf")(d,b);_.O(a,b);return a});
+
+_.x();
+_.nsr=_.y("sTtUC",[_.jsr]);
+_.v("sTtUC");
+var uOD=class extends _.Es{static Ta(){return{model:{fPa:_.tOD}}}constructor(a){super(a.Oa);this.Uw=a.model.fPa}oa(){var a,b=(a=_.Uu(_.nOD(this.Uw)))==null?void 0:_.p(a,_.kh,4);_.Fo(_.mh(b),{target:"_blank"})}};uOD.prototype.$wa$TNX4Xe=function(){return this.oa};_.Gs(_.nsr,uOD);
+_.x();
+});
+// Google Inc.
